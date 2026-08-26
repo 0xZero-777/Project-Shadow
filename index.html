@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b"><title>PROJECT SHADOW // FINAL</title>
+<style>
+:root{--bg:#05070b;--p:#0b1018;--p2:#101824;--line:#202d3d;--txt:#edf5ff;--mut:#7d8da1;--cyan:#58e7ff;--gold:#ffc857;--green:#62e89b;--red:#ff5b72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -12%,#14374b,#05070b 43%);color:var(--txt);font:14px system-ui,-apple-system,sans-serif}.app{max-width:550px;margin:auto;padding:14px 14px 40px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:950;letter-spacing:3px}.online{font-size:9px;letter-spacing:2px;color:var(--cyan)}
+.card{background:linear-gradient(145deg,#0c141e,#080d14);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:11px}.hero{display:grid;grid-template-columns:76px 1fr;gap:13px;align-items:center}.rank{height:76px;border:1px solid #315064;border-radius:18px;display:grid;place-items:center;background:#07121a}.rank b{font-size:36px;color:var(--cyan)}.tiny{font-size:9px;color:var(--mut);letter-spacing:1.5px}.name{font-size:19px;font-weight:950;margin:2px 0 8px}.xphead{display:flex;justify-content:space-between;font-size:10px;font-weight:900}.bar{height:8px;background:#172230;border-radius:20px;overflow:hidden;margin-top:5px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#8c9dff)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}.stat{background:#080e16;border:1px solid var(--line);border-radius:13px;padding:8px}.stat b{display:block;font-size:17px}.stat span{font-size:8px;color:var(--mut);text-transform:uppercase}
+.section{font-size:10px;letter-spacing:2px;color:#b7c6d8;font-weight:950;margin:19px 2px 8px}.now{border:1px solid #2b5868;background:linear-gradient(145deg,#0b1b24,#091118);border-radius:18px;padding:15px}.now .time{color:var(--cyan);font-size:10px;font-weight:900}.now h2{margin:4px 0;font-size:19px}.now p{margin:0;color:var(--mut);font-size:11px}.count{float:right;color:var(--gold);font-weight:900}
+.schedule{display:flex;gap:10px;align-items:stretch;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:11px;margin:7px 0}.schedule.current{border-color:#37697b;box-shadow:0 0 0 1px #58e7ff12}.schedule.done{opacity:.48}.stime{width:55px;color:var(--cyan);font-size:10px;font-weight:900;padding-top:2px}.sbody{flex:1}.sbody b{display:block;font-size:13px}.sbody small{color:var(--mut);font-size:10px}.mark{width:26px;height:26px;border:1px solid #33475c;border-radius:8px;display:grid;place-items:center}.done .mark{background:var(--green);color:#06130b;border-color:var(--green)}
+.quest{display:flex;gap:10px;align-items:center;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:11px;margin:7px 0}.qtxt{flex:1}.qtxt b{display:block;font-size:12px}.qtxt small{color:var(--mut);font-size:9px}.reward{color:var(--gold);font-size:9px;font-weight:900}
+.boss{border:1px solid #5b471d;background:#120f09;border-radius:16px;padding:13px}.bossline{display:flex;justify-content:space-between}.boss b{color:var(--gold);font-size:11px}.boss small{display:block;color:var(--mut);font-size:10px;margin-top:4px}.bossbar{height:8px;background:#241d0e;border-radius:10px;overflow:hidden;margin-top:9px}.bossfill{height:100%;background:var(--gold);width:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}.tab{padding:10px 3px;background:var(--p2);border:1px solid var(--line);border-radius:12px;color:var(--mut);font-weight:900;font-size:10px}.tab.active{background:var(--cyan);color:#061018;border-color:var(--cyan)}.panel{display:none}.panel.active{display:block}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}.row small{color:var(--mut)}.btns{display:flex;gap:7px;margin-top:10px}.btn{flex:1;padding:11px;border:1px solid var(--line);background:var(--p2);color:var(--txt);border-radius:12px;font-weight:900;font-size:10px}.log{font-size:10px;line-height:1.8;color:var(--mut)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#eafaff;color:#061018;padding:10px 14px;border-radius:12px;font-weight:950;font-size:11px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head>
+<body><div class="app">
+<div class="top"><div class="logo">PROJECT SHADOW // FINAL</div><div class="online">SYSTEM ONLINE</div></div>
+
+<div class="card">
+<div class="hero"><div class="rank"><div><div class="tiny" style="text-align:center">RANK</div><b id="rank">E</b></div></div>
+<div><div class="tiny">PLAYER STATUS</div><div class="name">ZERO · LV <span id="level">1</span></div><div class="xphead"><span>EXPERIENCE</span><span id="xp">0 / 100 XP</span></div><div class="bar"><div class="fill" id="fill"></div></div></div></div>
+<div class="stats"><div class="stat"><b id="str">1</b><span>Strength</span></div><div class="stat"><b id="dis">1</b><span>Discipline</span></div><div class="stat"><b id="foc">1</b><span>Focus</span></div><div class="stat"><b id="con">1</b><span>Consistency</span></div></div>
+</div>
+
+<div class="tabs"><button class="tab active" onclick="tab('today',this)">TODAY</button><button class="tab" onclick="tab('schedule',this)">24×7</button><button class="tab" onclick="tab('system',this)">SYSTEM</button></div>
+
+<div id="today" class="panel active">
+<div class="section">⚡ CURRENT QUEST</div><div class="now"><span class="count" id="count">—</span><div class="time" id="nowtime">—</div><h2 id="current">Loading…</h2><p id="currentdesc">System calculating current time block.</p></div>
+<div class="section">🎯 DAILY QUESTS</div><div id="quests"></div>
+<div class="section">👑 WEEKLY BOSS</div><div class="boss"><div class="bossline"><b>THE 7-DAY TRIAL</b><b id="bossn">0 / 35</b></div><small>Complete 35 schedule/quest actions across the week.</small><div class="bossbar"><div class="bossfill" id="bossfill"></div></div></div>
+</div>
+
+<div id="schedule" class="panel">
+<div class="section">🕕 24×7 OPERATING SCHEDULE // FINAL</div><div id="timeline"></div>
+<div class="btns"><button class="btn" onclick="newDay()">DEPLOY NEXT DAY</button><button class="btn" onclick="resetDay()">RESET TODAY</button></div>
+</div>
+
+<div id="system" class="panel">
+<div class="section">📊 PLAYER ATTRIBUTES</div><div class="card" style="margin:0" id="attributes"></div>
+<div class="section">🏆 ACHIEVEMENTS</div><div class="card" style="margin:0" id="ach"></div>
+<div class="section">📜 SYSTEM LOG</div><div class="card log" style="margin:0" id="log"></div>
+<div class="btns"><button class="btn" onclick="claimBonus()">CLAIM DAILY BONUS</button><button class="btn" onclick="resetAll()">RESET ALL</button></div>
+</div>
+</div><div class="toast" id="toast"></div>
+
+<script>
+const schedule=[
+["06:00","Wake Up + Water","Get out of bed immediately. No scrolling.","Discipline"],
+["06:15","Morning Reset","Wash, room reset, sunlight / fresh air.","Discipline"],
+["06:45","Mobility + Warm-up","10–15 min mobility and activation.","Strength"],
+["07:15","WORKOUT","Main strength workout + cooldown. Target body gain.","Strength"],
+["09:00","Breakfast","Eat + hydrate. No endless scrolling.","Consistency"],
+["09:30","Deep Work I","Focused study/work. Phone away.","Focus"],
+["11:00","Break / Free Time","Short recovery block.","Consistency"],
+["12:00","Deep Work II","Focused study/work.","Focus"],
+["13:00","Lunch","Meal + 15 min recovery.","Consistency"],
+["13:45","Gaming Block I","Controlled gaming. Stop at block end.","Discipline"],
+["16:00","STUDY / WORK","Main productivity block. Deep focused work.","Focus"],
+["17:30","Shower + Recovery","Clean up, hydrate, recovery.","Consistency"],
+["18:00","Deep Work III","Study/work or skill building.","Focus"],
+["19:30","Free Time","Walk, music, family, hobby.","Consistency"],
+["20:30","Gaming Block II","Controlled gaming.","Discipline"],
+["21:00","Dinner","Meal. Avoid turning dinner into screen time.","Consistency"],
+["21:30","Gaming Block III","Final gaming window. Hard stop afterward.","Discipline"],
+["22:30","Confidence Quest","Write 3 wins, 1 lesson, tomorrow's target.","Focus"],
+["22:45","Wind Down","No intense gaming. Prepare for sleep.","Discipline"],
+["23:00","SLEEP","Target sleep window until 06:00.","Consistency"]
+];
+const quests=[
+["Morning Reset","Discipline",15],["Deep Work I","Focus",25],["Breakfast on time","Consistency",10],["Deep Work II","Focus",25],
+["Deep Work III","Focus",25],["Workout completed","Strength",40],["Deep Work IV","Focus",25],["Gaming stayed within schedule","Discipline",20],
+["Positive reflection","Focus",15],["Sleep on time","Consistency",20]
+];
+let s=JSON.parse(localStorage.getItem("shadowV3")||"null")||{level:1,xp:0,day:1,stats:{Strength:1,Discipline:1,Focus:1,Consistency:1},done:[],points:0,boss:0,bonus:false,streak:0,ach:[],logs:["SYSTEM INITIALIZED // 24×7 SCHEDULE LOADED"]};
+function save(){localStorage.setItem("shadowV3",JSON.stringify(s))}
+function need(){return 100+(s.level-1)*35}
+function rank(){return s.level>=30?"S":s.level>=20?"A":s.level>=12?"B":s.level>=7?"C":s.level>=3?"D":"E"}
+function mins(t){let [h,m]=t.split(":").map(Number);return h*60+m}
+function currentIndex(){
+ let now=new Date(),m=now.getHours()*60+now.getMinutes();
+ for(let i=schedule.length-1;i>=0;i--)if(m>=mins(schedule[i][0]))return i;
+ return schedule.length-1;
+}
+function render(){
+ document.getElementById("level").textContent=s.level;document.getElementById("rank").textContent=rank();document.getElementById("xp").textContent=`${s.xp} / ${need()} XP`;document.getElementById("fill").style.width=Math.min(100,s.xp/need()*100)+"%";
+ document.getElementById("str").textContent=s.stats.Strength;document.getElementById("dis").textContent=s.stats.Discipline;document.getElementById("foc").textContent=s.stats.Focus;document.getElementById("con").textContent=s.stats.Consistency;
+ let ci=currentIndex(),cur=schedule[ci],next=schedule[(ci+1)%schedule.length];
+ document.getElementById("nowtime").textContent=cur[0]+" · "+cur[3].toUpperCase();document.getElementById("current").textContent=cur[1];document.getElementById("currentdesc").textContent=cur[2];document.getElementById("count").textContent="NEXT: "+next[0];
+ let qb=document.getElementById("quests");qb.innerHTML="";quests.forEach((q,i)=>{let d=document.createElement("div");let done=s.done.includes(i);d.className="quest "+(done?"done":"");d.innerHTML=`<div class="mark">${done?"✓":""}</div><div class="qtxt"><b>${q[0]}</b><small>${q[1]}</small></div><div class="reward">+${q[2]} XP</div>`;d.onclick=()=>complete(i);qb.appendChild(d)});
+ let tl=document.getElementById("timeline");tl.innerHTML="";schedule.forEach((x,i)=>{let d=document.createElement("div");d.className="schedule "+(i===ci?"current":"");let done=(i===0&&s.done.includes(0))||(i===schedule.length-1&&s.done.includes(9));if(done)d.classList.add("done");d.innerHTML=`<div class="stime">${x[0]}</div><div class="sbody"><b>${x[1]}</b><small>${x[2]}</small></div><div class="mark">${done?"✓":""}</div>`;d.onclick=()=>quick(i);tl.appendChild(d)});
+ document.getElementById("bossn").textContent=`${s.boss} / 35`;document.getElementById("bossfill").style.width=Math.min(100,s.boss/35*100)+"%";
+ document.getElementById("attributes").innerHTML=Object.entries(s.stats).map(x=>`<div class="row"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")+`<div class="row"><span>Unspent Points</span><b style="color:var(--gold)">${s.points}</b></div>`;
+ document.getElementById("ach").innerHTML=[["first","FIRST BLOOD","First quest"],["level5","AWAKENED","Reach LV 5"],["perfect","PERFECT DAY","All quests"],["streak7","IRON WILL","7-day streak"]].map(a=>`<div class="row"><span>${a[1]}<br><small>${a[2]}</small></span><b>${s.ach.includes(a[0])?"✓":"—"}</b></div>`).join("");
+ document.getElementById("log").innerHTML=s.logs.slice(-12).reverse().map(x=>"• "+x).join("<br>");checkAch();save();
+}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1500)}
+function complete(i){if(s.done.includes(i))return;let q=quests[i];s.done.push(i);s.xp+=q[2];s.points++;s.boss++;s.stats[q[1]]++;s.logs.push(`QUEST CLEARED // ${q[0]} +${q[2]} XP`);level();checkAch();save();render();toast("QUEST COMPLETE +"+q[2]+" XP")}
+function quick(i){let map={0:0,1:1,8:8,19:9};if(map[i]!==undefined)complete(map[i]);else toast(schedule[i][1]+" ACTIVE")}
+function level(){while(s.xp>=need()){s.xp-=need();s.level++;s.points+=3;s.logs.push(`LEVEL UP // LV.${s.level} // +3 ATTRIBUTE POINTS`);toast("LEVEL UP ⚡")}}
+function newDay(){if(s.done.length>=5)s.streak++;else s.streak=0;s.day++;s.done=[];s.bonus=false;s.logs.push(`DAY ${s.day} DEPLOYED // STREAK ${s.streak}`);save();render();toast("NEW DAY DEPLOYED")}
+function resetDay(){s.done=[];s.bonus=false;s.logs.push("TODAY'S QUESTS RESET");save();render();toast("DAY RESET")}
+function claimBonus(){if(s.bonus||s.done.length<5){toast(s.bonus?"BONUS ALREADY CLAIMED":"CLEAR 5 QUESTS FIRST");return}s.bonus=true;s.xp+=60;s.points+=2;s.logs.push("DAILY BONUS // +60 XP +2 POINTS");level();save();render();toast("BONUS CLAIMED")}
+function checkAch(){let a=[];if(s.done.length)a.push("first");if(s.level>=5)a.push("level5");if(s.done.length===quests.length)a.push("perfect");if(s.streak>=7)a.push("streak7");a.forEach(x=>{if(!s.ach.includes(x)){s.ach.push(x);s.logs.push("ACHIEVEMENT UNLOCKED // "+x.toUpperCase())}})}
+function tab(id,b){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
+function resetAll(){if(confirm("Erase all progress?")){localStorage.removeItem("shadowV3");location.reload()}}
+render();setInterval(render,30000);
+</script></body></html>
